@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Control de escala móvil sin comportamientos anómalos de zoom -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- SEO Esencial -->
+  <title>MurciaGram | Descubre el patrimonio visual de la Región de Murcia</title>
+  <meta name="description" content="Explora MurciaGram, el tablón visual oficial de inspiración turística de la Región de Murcia: patrimonio histórico, costas, naturaleza y gastronomía municipio a municipio.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Consejería de Turismo de la Región de Murcia">
+  <meta name="theme-color" content="#9e1b32">
+
+  <!-- Open Graph Básico -->
+  <meta property="og:title" content="MurciaGram — El Pinterest de la Región de Murcia">
+  <meta property="og:description" content="Inspiración visual del patrimonio histórico, natural y gastronómico de los municipios de la Región de Murcia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://tu-usuario.github.io/murciagram/">
+  <meta property="og:image" content="https://tu-usuario.github.io/murciagram/assets/img/murcia-desktop.jpg">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Fase Futura (JavaScript) -->
+  <!-- <script src="js/app.js" defer></script> -->
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#" class="brand" aria-label="MurciaGram Inicio">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <strong>MurciaGram</strong>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#galeria" aria-current="page">Explorar</a></li>
+        <li><a href="#patrimonio">Patrimonio</a></li>
+        <li><a href="#costa">Costa Cálida</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="site-sidebar" aria-label="Filtros por comarca y guía rápida">
+    <section class="sidebar-block">
+      <h2>Comarcas</h2>
+      <nav aria-label="Filtrar por comarca">
+        <ul class="comarca-list">
+          <li><a href="#galeria">Todas las comarcas</a></li>
+          <li><a href="#huerta">Huerta de Murcia</a></li>
+          <li><a href="#cartagena">Campo de Cartagena</a></li>
+          <li><a href="#guadalentin">Alto Guadalentín</a></li>
+          <li><a href="#noroeste">Noroeste</a></li>
+          <li><a href="#bajo-guadalentin">Bajo Guadalentín</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="sidebar-block sidebar-tip">
+      <h2>Consejería de Turismo</h2>
+      <p>Pulsa el corazón de cualquier municipio para guardarlo en tus favoritos y destacarlo en el tablero.</p>
+    </section>
+  </aside>
+
+  <main id="galeria" class="site-main">
+    <header class="gallery-intro">
+      <h1>Inspiración visual de la Región de Murcia</h1>
+      <p>Descubre rincones únicos entre historia barroca, mar Mediterráneo y naturaleza de interior.</p>
+    </header>
+
+    <section class="gallery-grid" aria-label="Galería de municipios de la Región de Murcia">
+
+      <!-- Tarjeta 1: Murcia (Above the fold -> carga prioritaria) -->
+      <article class="card" id="huerta" data-municipality="murcia" data-comarca="huerta" tabindex="0">
+        <input type="checkbox" id="like-murcia" class="like-checkbox" aria-label="Marcar Murcia como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/murcia-mobile.jpg">
+            <img src="assets/img/murcia-desktop.jpg" alt="Catedral de Santa María en la Plaza del Cardenal Belluga de Murcia" width="1000" height="750" fetchpriority="high">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">Capital barroca bañada por el Segura, célebre por su Catedral, su huerta milenaria y sus plazas llenas de vida.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-murcia" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Murcia</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.murcia.es" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Murcia">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial del Ayuntamiento de Murcia</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Murcia</h2>
+          <span class="card-badge">Huerta de Murcia</span>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 2: Cartagena -->
+      <article class="card" id="cartagena" data-municipality="cartagena" data-comarca="cartagena" tabindex="0">
+        <input type="checkbox" id="like-cartagena" class="like-checkbox" aria-label="Marcar Cartagena como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/cartagena-mobile.jpg">
+            <img src="assets/img/cartagena-desktop.jpg" alt="Teatro Romano de Cartagena con vistas a la bahía" width="1000" height="750" loading="eager">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">Ciudad portuaria trimilenaria donde conviven el Teatro Romano, el modernismo y las aguas de la Costa Cálida.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-cartagena" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Cartagena</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.cartagena.es" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Cartagena">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial del Ayuntamiento de Cartagena</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Cartagena</h2>
+          <span class="card-badge">Campo de Cartagena</span>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 3: Lorca (Carga diferida) -->
+      <article class="card" id="guadalentin" data-municipality="lorca" data-comarca="guadalentin" tabindex="0">
+        <input type="checkbox" id="like-lorca" class="like-checkbox" aria-label="Marcar Lorca como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/lorca-mobile.jpg">
+            <img src="assets/img/lorca-desktop.jpg" alt="Castillo de Lorca, la Fortaleza del Sol, dominando la ciudad" width="1000" height="750" loading="lazy">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">La Ciudad del Sol sorprende con su imponente fortaleza medieval, su Semana Santa declarada de Interés Internacional y su casco barroco.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-lorca" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Lorca</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.lorca.es" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Lorca">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial del Ayuntamiento de Lorca</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Lorca</h2>
+          <span class="card-badge">Alto Guadalentín</span>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 4: Caravaca de la Cruz -->
+      <article class="card" id="noroeste" data-municipality="caravaca" data-comarca="noroeste" tabindex="0">
+        <input type="checkbox" id="like-caravaca" class="like-checkbox" aria-label="Marcar Caravaca de la Cruz como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/caravaca-mobile.jpg">
+            <img src="assets/img/caravaca-desktop.jpg" alt="Basílica-Santuario de la Vera Cruz en Caravaca de la Cruz" width="1000" height="750" loading="lazy">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">Ciudad Santa de peregrinación coronada por el Santuario de la Vera Cruz y rodeada de los paisajes verdes de las Fuentes del Marqués.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-caravaca" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Caravaca de la Cruz</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.caravacadelacruz.es" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Caravaca de la Cruz">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial de Caravaca de la Cruz</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Caravaca de la Cruz</h2>
+          <span class="card-badge">Noroeste</span>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 5: Águilas -->
+      <article class="card" id="costa" data-municipality="aguilas" data-comarca="guadalentin" tabindex="0">
+        <input type="checkbox" id="like-aguilas" class="like-checkbox" aria-label="Marcar Águilas como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/aguilas-mobile.jpg">
+            <img src="assets/img/aguilas-desktop.jpg" alt="Bahía de Águilas y Castillo de San Juan de las Águilas" width="1000" height="750" loading="lazy">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">Veintiocho kilómetros de calas vírgenes, el histórico Embarcadero del Hornillo y uno de los carnavales más vibrantes de España.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-aguilas" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Águilas</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.ayuntamientodeaguilas.org" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Águilas">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial de Águilas</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Águilas</h2>
+          <span class="card-badge">Costa Cálida</span>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 6: Mazarrón -->
+      <article class="card" id="bajo-guadalentin" data-municipality="mazarron" data-comarca="bajo-guadalentin" tabindex="0">
+        <input type="checkbox" id="like-mazarron" class="like-checkbox" aria-label="Marcar Mazarrón como Me gusta">
+        <figure class="card-media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/mazarron-mobile.jpg">
+            <img src="assets/img/mazarron-desktop.jpg" alt="Erosiones de Bolnuevo en la costa de Mazarrón" width="1000" height="750" loading="lazy">
+          </picture>
+          <figcaption class="card-overlay">
+            <p class="card-desc">Hogar de la Ciudad Encantada de Bolnuevo, legado minero de colores ocres y fondos marinos ideales para el buceo.</p>
+            <menu class="card-actions">
+              <li>
+                <label for="like-mazarron" class="icon-btn btn-like" title="Marcar Me gusta" data-action="like">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span class="sr-only">Me gusta Mazarrón</span>
+                </label>
+              </li>
+              <li>
+                <a href="https://www.mazarron.es" target="_blank" rel="noopener noreferrer" class="icon-btn btn-external" title="Web oficial de Mazarrón">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                  </svg>
+                  <span class="sr-only">Visitar web oficial de Mazarrón</span>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+        <footer class="card-footer">
+          <h2>Mazarrón</h2>
+          <span class="card-badge">Bajo Guadalentín</span>
+        </footer>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MurciaGram — Consejería de Turismo de la Región de Murcia.</p>
+    <p>Proyecto educativo de maquetación HTML5 y CSS3 moderno.</p>
+  </footer>
+
+</body>
+</html>

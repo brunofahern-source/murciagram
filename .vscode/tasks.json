@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Optimizar imágenes MurciaGram (ImageMagick)",
+      "type": "shell",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "windows": {
+        "command": "New-Item -ItemType Directory -Force -Path assets/img | Out-Null; Get-ChildItem -Path assets/raw -File | Where-Object { $_.Extension -match '\\.(jpg|jpeg|png|webp)$' } | ForEach-Object { $n = $_.BaseName; magick $_.FullName -resize 400x -quality 80 -strip \"assets/img/$n-mobile.jpg\"; magick $_.FullName -resize 1000x -quality 85 -strip \"assets/img/$n-desktop.jpg\" }; Write-Host 'Imágenes optimizadas en /assets/img'"
+      },
+      "linux": {
+        "command": "mkdir -p assets/img && shopt -s nullglob nocaseglob && for f in assets/raw/*.{jpg,jpeg,png,webp}; do n=$(basename \"${f%.*}\"); magick \"$f\" -resize 400x -quality 80 -strip \"assets/img/${n}-mobile.jpg\"; magick \"$f\" -resize 1000x -quality 85 -strip \"assets/img/${n}-desktop.jpg\"; done && echo 'Imágenes optimizadas en /assets/img'"
+      },
+      "osx": {
+        "command": "mkdir -p assets/img && shopt -s nullglob nocaseglob && for f in assets/raw/*.{jpg,jpeg,png,webp}; do n=$(basename \"${f%.*}\"); magick \"$f\" -resize 400x -quality 80 -strip \"assets/img/${n}-mobile.jpg\"; magick \"$f\" -resize 1000x -quality 85 -strip \"assets/img/${n}-desktop.jpg\"; done && echo 'Imágenes optimizadas en /assets/img'"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

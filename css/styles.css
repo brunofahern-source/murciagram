@@ -1,0 +1,625 @@
+/* ==========================================================================
+   MurciaGram — CSS3 Mobile-First & Sintaxis Moderna de Rangos
+   ========================================================================== */
+
+:root {
+  --color-primary: #9e1b32;       /* Carmesí Región de Murcia */
+  --color-primary-dark: #7a1225;
+  --color-accent: #e60023;        /* Rojo Pinterest para "Me gusta" */
+  --color-bg: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-muted: #57534e;
+  --color-border: #e7e5e4;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 14px rgb(28 25 23 / 8%);
+  --shadow-card-hover: 0 18px 34px rgb(28 25 23 / 18%);
+
+  /* Curvas Bézier personalizadas */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset esencial */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+menu {
+  list-style: none;
+}
+
+/* Accesibilidad visual (oculto en pantalla, visible para lectores de pantalla) */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   1. DISEÑO BASE — MÓVIL (< 600px) [Mobile-First Puro]
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background-color: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--color-border);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav a[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Menú lateral en móvil: compacto y horizontal */
+.site-sidebar {
+  background-color: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-block h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  margin-block-end: 0.6rem;
+}
+
+.comarca-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.comarca-list a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: background-color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+
+.comarca-list a:hover,
+.comarca-list a:focus-visible {
+  background-color: #fce7eb;
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.sidebar-tip {
+  display: none; /* Se muestra en escritorio */
+}
+
+/* Cuerpo Principal */
+.site-main {
+  flex: 1;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.gallery-intro {
+  margin-block-end: 1.5rem;
+}
+
+.gallery-intro h1 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin-block-end: 0.35rem;
+}
+
+.gallery-intro p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* Galería Móvil: 1 sola columna con Flexbox */
+.gallery-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   2. TARJETAS (CARDS), MICROINTERACCIONES Y OVERLAY ESTILO PINTEREST
+   ========================================================================== */
+
+.card {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  order: 0; /* Preparado para reordenación dinámica en Flexbox/Grid (Fase JS) */
+  transition:
+    transform 0.4s var(--ease-spring),
+    box-shadow 0.4s var(--ease-spring),
+    border-color 0.3s var(--ease-smooth),
+    background-color 0.3s var(--ease-smooth);
+}
+
+/* Foco y Hover animado con curva Bézier personalizada */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.like-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: #e7e5e4;
+}
+
+.card-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.55s var(--ease-spring),
+    filter 0.4s var(--ease-smooth);
+}
+
+/* Capa de Interacción Estilo Pinterest (inicialmente oculta) */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    to top,
+    rgb(15 10 12 / 88%) 0%,
+    rgb(15 10 12 / 42%) 55%,
+    rgb(15 10 12 / 22%) 100%
+  );
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-smooth);
+}
+
+/* Al hacer hover o recibir foco con teclado */
+.card:hover .card-media img,
+.card:focus-within .card-media img {
+  transform: scale(1.07);
+  filter: brightness(0.72);
+}
+
+.card:hover .card-overlay,
+.card:focus-within .card-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  transform: translateY(10px);
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.card:hover .card-desc,
+.card:focus-within .card-desc {
+  transform: translateY(0);
+}
+
+/* Barra de botones flotantes (Me gusta + Enlace oficial) */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 92%);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.25s var(--ease-smooth),
+    color 0.25s var(--ease-smooth);
+}
+
+.icon-btn svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  transform: scale(1.12);
+  background-color: #ffffff;
+}
+
+.btn-external svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.btn-external:hover,
+.btn-external:focus-visible {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Pie de la tarjeta */
+.card-footer {
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color 0.3s var(--ease-smooth);
+}
+
+.card-footer h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   EFECTO PERMANENTE POR SELECTOR DE ESTADO (:checked / :has / .is-liked)
+   ========================================================================== */
+
+/* Estado reactivo del icono corazón (CSS puro + gancho .is-liked para Fase JS) */
+.like-checkbox:checked ~ .card-media .btn-like,
+.card.is-liked .btn-like {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.like-checkbox:checked ~ .card-media .btn-like svg,
+.card.is-liked .btn-like svg {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+/* Transformación estética drástica permanente y reordenación al primer lugar */
+.card:has(.like-checkbox:checked),
+.card.is-liked {
+  order: -1;
+  border: 2px solid var(--color-accent);
+  background-color: #fff1f3;
+  box-shadow: 0 12px 28px rgb(230 0 35 / 22%);
+}
+
+.card:has(.like-checkbox:checked) .card-footer,
+.card.is-liked .card-footer {
+  background-color: #ffe4e8;
+}
+
+.card:has(.like-checkbox:checked) .card-badge,
+.card.is-liked .card-badge {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.card:has(.like-checkbox:checked)::after,
+.card.is-liked::after {
+  content: "★ Favorito";
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 5;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 25%);
+}
+
+/* Pie de página global */
+.site-footer {
+  background-color: #1c1917;
+  color: #d6d3d1;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ==========================================================================
+   3. TABLETA: (width >= 600px) and (width <= 800px)
+   Mutación hacia Grid de 2 columnas
+   ========================================================================== */
+
+@media (width >= 600px) and (width <= 800px) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 1.5rem;
+  }
+
+  .site-main {
+    padding: 1.75rem 1.5rem 3rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   4. ESCRITORIO: (width > 800px)
+   CSS Grid Avanzado (Cabecera + Aside Fijo + Main con Galería Flexbox Fluida + Footer)
+   ========================================================================== */
+
+@media (width > 800px) {
+  body {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header  header"
+      "sidebar main"
+      "footer  footer";
+  }
+
+  .site-header {
+    grid-area: header;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 2rem;
+  }
+
+  .site-sidebar {
+    grid-area: sidebar;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--color-border);
+    padding: 1.75rem 1.25rem;
+    gap: 2rem;
+  }
+
+  .comarca-list {
+    flex-direction: column;
+  }
+
+  .comarca-list a {
+    inline-size: 100%;
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .sidebar-tip {
+    display: block;
+    padding: 1rem;
+    border-radius: 12px;
+    background-color: #fdf2f4;
+    border: 1px solid #f5cfd6;
+    font-size: 0.88rem;
+    color: var(--color-primary-dark);
+  }
+
+  .site-main {
+    grid-area: main;
+    padding: 2rem 2.25rem 3.5rem;
+  }
+
+  .gallery-intro h1 {
+    font-size: 2rem;
+  }
+
+  /* Galería Flexbox fluida en el cuerpo principal */
+  .gallery-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .card {
+    flex: 1 1 290px;
+  }
+
+  .site-footer {
+    grid-area: footer;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+  }
+}
+
+/* ==========================================================================
+   5. MEDIA QUERY DE IMPRESIÓN (@media print)
+   ========================================================================== */
+
+@media print {
+  * {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    display: block;
+    background-color: #ffffff !important;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  /* Ocultar menú lateral, navegación y botones interactivos */
+  .site-sidebar,
+  .main-nav,
+  .card-actions,
+  .btn-like,
+  .like-checkbox {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static;
+    border-block-end: 2pt solid #000000;
+    padding: 0 0 0.5cm;
+    margin-block-end: 0.75cm;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6cm;
+  }
+
+  .card {
+    border: 1pt solid #999999;
+    border-radius: 4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Mostrar la descripción de cada municipio impresa debajo de la foto */
+  .card-overlay {
+    position: static;
+    opacity: 1;
+    padding: 0.3cm;
+    border-block-start: 0.5pt solid #cccccc;
+  }
+
+  .card-desc {
+    transform: none;
+    font-size: 9.5pt;
+  }
+
+  /* Imprimir la URL oficial del municipio para consulta en papel */
+  .btn-external::after {
+    content: "Web oficial: " attr(href);
+    display: block;
+    font-size: 8.5pt;
+    margin-block-start: 0.2cm;
+  }
+
+  .site-footer {
+    border-block-start: 1pt solid #000000;
+    margin-block-start: 1cm;
+    padding-block-start: 0.4cm;
+    text-align: left;
+  }
+}
